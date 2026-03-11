@@ -1,26 +1,104 @@
 @import "tailwindcss";
+@font-face {
+  font-family: 'Stencil';
+  /* The browser looks in 'public/fonts/...' automatically */
+  src: url('/fonts/stencil/Fonts/WEB/fonts/BespokeStencil-Bold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
 
+@font-face {
+  font-family: 'Supreme';
+  src: url('/fonts/Supreme/Fonts/WEB/fonts/Supreme-Bold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Kalam';
+  src: url('/fonts/Kalam/Kalam_Complete/Fonts/WEB/fonts/Kalam-Bold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  max-width: 100vw;
+  /* overflow-x: hidden; */
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
+  /* background: linear-gradient(135deg, #d3b6db, #eee2cb); */
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* a {
+  color: inherit;
+  text-decoration: none;
+} */
+/* Home is always gradient */
+.gradient-link-active {
+  background: linear-gradient(90deg, #a25fff, #7badfe);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: gradient-slide 3s infinite linear;
+}
+
+/* Other links only show gradient on hover */
+.gradient-link-hover {
+  background: linear-gradient(90deg, #a25fff, #7badfe);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: inherit; /* normal text color */
+  transition: background-position 0.5s, color 0.5s;
+}
+
+.gradient-link-hover:hover {
+  color: transparent;
+  background-position: 100% 0;
+}
+
+/* Home link — always gradient, subtle hover shift */
+.link-home {
+  background: linear-gradient(45deg, #a71bf3, #bc73e3, #6a8de5, #1c6ad7);
+  background-size: 300% 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  transition: background-position 0.3s ease;
+}
+
+.link-home:hover {
+  background-position: 10% 10%; /* tiny shift on hover */
+}
+
+/* Other links — gradient only on hover */
+.link-hover-gradient {
+  color: inherit;
+  background:linear-gradient(90deg, #9625ed, #c07ae9, #7785e4, #0e71fd);
+  background-size: 300% 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  transition: background-position 0.3s ease, color 0.3s ease;
+}
+
+.link-hover-gradient:hover {
+  color: transparent;
+  background-position: 10% 10%; /* subtle movement */
 }
